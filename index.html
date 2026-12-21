@@ -1,4 +1,4 @@
-<!DOCTYPE html> <html lang="vi"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"> <meta name="theme-color" content="#091622"> <title>STORM RESCUE — Cứu hộ trong bão</title> <style>
+<!DOCTYPE html> <html lang="vi"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"> <meta name="theme-color" content="#091622"> <title>TORNADO RESCUE — Cứu hộ trong bão</title> <style>
 :root {
   --yellow: #ffcf45;
   --orange: #ff803d;
@@ -499,7 +499,7 @@ button.danger {
   line-height: 0.79;
   font-weight: 1000;
   letter-spacing: -0.065em;
-  font-size: clamp(58px, 10vw, 125px);
+  font-size: clamp(50px, 9vw, 110px);
   font-family:
     Arial Black,
     Arial,
@@ -879,7 +879,7 @@ button.danger {
     padding-bottom: 5vh;
   }
   .logo {
-    font-size: clamp(45px, 13vh, 70px);
+    font-size: clamp(40px, 12vh, 64px);
   }
   .kicker {
     font-size: 9px;
@@ -1088,7 +1088,7 @@ button.danger {
 </div>
 <div id="overlay">
 </div>
-<div id="loading">⚡ STORM RESCUE<br>
+<div id="loading">⚡ TORNADO RESCUE<br>
 <small>Đang khởi động…</small>
 </div>
 <script>
@@ -4404,7 +4404,7 @@ function showGarage(from = "title") {
         : `<button ${canUnlock ? "" : "disabled"} onclick="unlockVehicle('${v.id}')">${byStars ? "★ " + L("Mở bằng sao", "Unlock with stars") : "🔓 " + money(v.cost)}</button>` + buyBtn + trialBtn;
     return `<div class="vehicleCard${selected ? " selected" : ""}"><div class="vehicleTop"><div class="vehicleIcon"><img src="${VEHICLE_IMG[v.id]}" alt="${v.name[profile.lang]}"></div><div style="flex:1"><h3>${v.name[profile.lang]}</h3><p>${v.desc[profile.lang]}</p><span class="tag">${owned ? "✓ " + L("Đã sở hữu", "Owned") : "🔒 " + money(v.cost) + " / ★" + v.stars}</span></div></div>${statBar(L("Tốc độ", "Speed"), Math.round(v.maxSpeed * 3.6), 110, "")}${statBar(L("Chỗ ngồi", "Seats"), v.seats + profile.up.seats * 2, 14, "")}${statBar(L("Giáp", "Armor"), Math.round(v.armor * 100), 160, "")}${statBar(L("Lội nước", "Wading"), Math.round(v.wade * 100), 160, "")}<div class="vehicleActions">${action}</div></div>`;
   }).join("");
-  showPanel(`<div class="row"><div class="eyebrow">STORM RESCUE / GARAGE</div><div class="wallet">${money(profile.cash)} · ★ ${totalStars()}</div></div><h1>${L("Gara xe cứu hộ", "Rescue vehicle garage")}</h1><p>${L("Mở xe bằng xu, sao hoặc mua mở ngay. Nâng cấp dùng chung cho mọi xe.", "Unlock vehicles with coins, stars, or buy instantly. Upgrades are shared across vehicles.")}</p><div class="vehicleGrid">${cards}</div><div class="actions"><button onclick="backFromGarage()">← ${L("Quay lại", "Back")}</button><button onclick="toggleLanguage()">${profile.lang ? "VI" : "EN"}</button><button class="green" onclick="showShop('select')">⚙ ${L("Nâng cấp", "Upgrades")}</button><button class="primary" onclick="showSelect()">${L("Nhiệm vụ", "Missions")} →</button><button onclick="restorePurchases()">↩ ${L("Khôi phục mua hàng", "Restore purchases")}</button></div>`, true);
+  showPanel(`<div class="row"><div class="eyebrow">TORNADO RESCUE / GARAGE</div><div class="wallet">${money(profile.cash)} · ★ ${totalStars()}</div></div><h1>${L("Gara xe cứu hộ", "Rescue vehicle garage")}</h1><p>${L("Mở xe bằng xu, sao hoặc mua mở ngay. Nâng cấp dùng chung cho mọi xe.", "Unlock vehicles with coins, stars, or buy instantly. Upgrades are shared across vehicles.")}</p><div class="vehicleGrid">${cards}</div><div class="actions"><button onclick="backFromGarage()">← ${L("Quay lại", "Back")}</button><button onclick="toggleLanguage()">${profile.lang ? "VI" : "EN"}</button><button class="green" onclick="showShop('select')">⚙ ${L("Nâng cấp", "Upgrades")}</button><button class="primary" onclick="showSelect()">${L("Nhiệm vụ", "Missions")} →</button><button onclick="restorePurchases()">↩ ${L("Khôi phục mua hàng", "Restore purchases")}</button></div>`, true);
 }
 function showHelp(from = "title") {
   state = "help";
@@ -4418,7 +4418,7 @@ function showHelp(from = "title") {
     ["📢", L("Bấm còi gọi người", "Use the siren"), L("Còi gọi người gần đó chạy về phía xe. Nâng cấp còi để tăng phạm vi.", "The siren calls nearby people toward your truck. Upgrade it for more range.")],
     ["🔴", L("Tránh đường lốc xoáy", "Avoid the tornado path"), L("Đường đỏ trên bản đồ là hướng lốc đi. Tránh nước sâu, mảnh vỡ và qua cầu khi ở thị trấn ven sông.", "The red line is the tornado path. Avoid deep water and debris; use the bridge in riverside towns.")],
   ].map((x, i) => `<div class="step"><div class="stepNum">${i + 1}</div><div class="stepIcon">${x[0]}</div><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join("");
-  showPanel(`<div class="eyebrow">STORM RESCUE / GUIDE</div><h1>${L("Hướng dẫn chơi", "How to play")}</h1><p>${L("Cứu càng nhiều người càng tốt trước khi lốc xoáy ập tới. 25% / 60% / 90% được cứu = 1 / 2 / 3 sao.", "Rescue as many people as possible before the tornado arrives. 25% / 60% / 90% rescued = 1 / 2 / 3 stars.")}</p><div class="helpSteps">${steps}</div><h1 style="font-size:22px;margin-top:18px">${L("Điều khiển", "Controls")}</h1><div class="controlsDiagram"><span class="keyCap">◀<small>A / ${L("Trái", "Left")}</small></span><span class="keyCap">▶<small>D / ${L("Phải", "Right")}</small></span><span class="keyCap">▲<small>W / ${L("Ga", "Gas")}</small></span><span class="keyCap">▼<small>S / ${L("Phanh", "Brake")}</small></span><span class="keyCap">📢<small>SPACE / ${L("Còi", "Siren")}</small></span><span class="keyCap">E<small>${L("Đổi đích", "Target")}</small></span><span class="keyCap">P<small>${L("Dừng", "Pause")}</small></span></div><p>${L("Trên điện thoại: dùng các nút cảm ứng ở hai góc dưới. Giữ phanh để lùi.", "On phones: use the touch buttons in the bottom corners. Hold brake to reverse.")}</p><div class="actions"><button onclick="backFromHelp()">← ${L("Quay lại", "Back")}</button><button onclick="toggleLanguage()">${profile.lang ? "VI" : "EN"}</button><button class="primary" onclick="showSelect()">${L("Chọn nhiệm vụ", "Choose mission")} →</button></div>`, true);
+  showPanel(`<div class="eyebrow">TORNADO RESCUE / GUIDE</div><h1>${L("Hướng dẫn chơi", "How to play")}</h1><p>${L("Cứu càng nhiều người càng tốt trước khi lốc xoáy ập tới. 25% / 60% / 90% được cứu = 1 / 2 / 3 sao.", "Rescue as many people as possible before the tornado arrives. 25% / 60% / 90% rescued = 1 / 2 / 3 stars.")}</p><div class="helpSteps">${steps}</div><h1 style="font-size:22px;margin-top:18px">${L("Điều khiển", "Controls")}</h1><div class="controlsDiagram"><span class="keyCap">◀<small>A / ${L("Trái", "Left")}</small></span><span class="keyCap">▶<small>D / ${L("Phải", "Right")}</small></span><span class="keyCap">▲<small>W / ${L("Ga", "Gas")}</small></span><span class="keyCap">▼<small>S / ${L("Phanh", "Brake")}</small></span><span class="keyCap">📢<small>SPACE / ${L("Còi", "Siren")}</small></span><span class="keyCap">E<small>${L("Đổi đích", "Target")}</small></span><span class="keyCap">P<small>${L("Dừng", "Pause")}</small></span></div><p>${L("Trên điện thoại: dùng các nút cảm ứng ở hai góc dưới. Giữ phanh để lùi.", "On phones: use the touch buttons in the bottom corners. Hold brake to reverse.")}</p><div class="actions"><button onclick="backFromHelp()">← ${L("Quay lại", "Back")}</button><button onclick="toggleLanguage()">${profile.lang ? "VI" : "EN"}</button><button class="primary" onclick="showSelect()">${L("Chọn nhiệm vụ", "Choose mission")} →</button></div>`, true);
 }
 function toggleLanguage() {
   profile.lang = 1 - profile.lang;
@@ -4445,7 +4445,7 @@ function showTitle(rebuild = true) {
   if (rebuild) setupLevel(0, true);
   $("overlay").className = "";
   $("overlay").innerHTML =
-    ` <div id="titleScreen"> <div> <div class="kicker">⚡ ${L("ĐỘI CỨU HỘ KHẨN CẤP", "EMERGENCY RESPONSE")} ⚡</div> <div class="logo"><div class="storm">STORM</div><div class="rescue">RESCUE</div></div> <div class="titleSub">${L("CỨU HỘ TRONG BÃO", "RACE THE STORM. BRING THEM HOME.")}</div> </div> <div class="titleBottom"> <button id="play" class="primary" onclick="initAudio();showSelect()">▶ ${L("CHƠI", "PLAY")}</button> <div class="titleActions"><button onclick="initAudio();showGarage('title')">🚑 ${L("Gara xe", "Garage")}</button><button onclick="initAudio();showHelp('title')">❓ ${L("Hướng dẫn chơi", "How to play")}</button></div> <div class="titleHint">${L("Mỗi giây đều quý giá. Có người đang chờ bạn.", "Every second counts. Someone is waiting for you.")}</div> </div> </div>${utility()}`;
+    ` <div id="titleScreen"> <div> <div class="kicker">⚡ ${L("ĐỘI CỨU HỘ KHẨN CẤP", "EMERGENCY RESPONSE")} ⚡</div> <div class="logo"><div class="storm">TORNADO</div><div class="rescue">RESCUE</div></div> <div class="titleSub">${L("CỨU HỘ TRONG BÃO", "RACE THE STORM. BRING THEM HOME.")}</div> </div> <div class="titleBottom"> <button id="play" class="primary" onclick="initAudio();showSelect()">▶ ${L("CHƠI", "PLAY")}</button> <div class="titleActions"><button onclick="initAudio();showGarage('title')">🚑 ${L("Gara xe", "Garage")}</button><button onclick="initAudio();showHelp('title')">❓ ${L("Hướng dẫn chơi", "How to play")}</button></div> <div class="titleHint">${L("Mỗi giây đều quý giá. Có người đang chờ bạn.", "Every second counts. Someone is waiting for you.")}</div> </div> </div>${utility()}`;
 }
 function starsHTML(n) {
   return (
@@ -4468,7 +4468,7 @@ function showSelect() {
     })
     .join("");
   showPanel(
-    ` <div class="row"><div class="eyebrow">STORM RESCUE / 01</div><div class="wallet">${money(profile.cash)}</div></div> <h1>${L("Chọn nhiệm vụ", "Select a mission")}</h1> <p>${L("Đạt ít nhất 1 sao để mở nhiệm vụ kế tiếp.", "Earn at least one star to unlock the next mission.")}</p> ${cards} <div class="actions"> <button onclick="showTitle()">← ${L("Trang chủ", "Home")}</button> <button onclick="toggleLanguage()">${profile.lang ? "VI" : "EN"}</button> <button onclick="showGarage('select')">🚑 ${L("Gara xe", "Garage")}</button> <button onclick="showHelp('select')">❓ ${L("Hướng dẫn", "Guide")}</button> <button class="green" onclick="showShop('select')">⚙ ${L("Nâng cấp", "Upgrades")}</button> </div>`,
+    ` <div class="row"><div class="eyebrow">TORNADO RESCUE / 01</div><div class="wallet">${money(profile.cash)}</div></div> <h1>${L("Chọn nhiệm vụ", "Select a mission")}</h1> <p>${L("Đạt ít nhất 1 sao để mở nhiệm vụ kế tiếp.", "Earn at least one star to unlock the next mission.")}</p> ${cards} <div class="actions"> <button onclick="showTitle()">← ${L("Trang chủ", "Home")}</button> <button onclick="toggleLanguage()">${profile.lang ? "VI" : "EN"}</button> <button onclick="showGarage('select')">🚑 ${L("Gara xe", "Garage")}</button> <button onclick="showHelp('select')">❓ ${L("Hướng dẫn", "Guide")}</button> <button class="green" onclick="showShop('select')">⚙ ${L("Nâng cấp", "Upgrades")}</button> </div>`,
   );
 }
 function briefing(i) {
@@ -4497,7 +4497,7 @@ function showShop(from = "select") {
     })
     .join("");
   showPanel(
-    `<div class="row"><div class="eyebrow">STORM RESCUE / GARAGE</div><div class="wallet">${money(profile.cash)}</div></div> <h1>${L("Xưởng nâng cấp", "Rescue garage")}</h1> <p>${L("Gia cố xe cứu hộ cho cơn bão tiếp theo.", "Prepare your rescue truck for the next storm.")}</p> <div class="hintBlock"><img class="vehicleChipImg" src="${VEHICLE_IMG[currentVehicle().id]}" alt=""><b>${currentVehicle().name[profile.lang]}</b> · ${capacity()} ${L("chỗ ngồi", "seats")} · ${Math.round(currentVehicle().maxSpeed * (1 + profile.up.engine * 0.2) * 3.6)} km/h <button style="float:right;min-height:38px;padding:7px 12px" onclick="showGarage('shop')">${L("Đổi xe", "Change")}</button></div> ${packsHTML()} ${list} <div class="actions"> <button onclick="${from === "results" ? "showResults()" : "showSelect()"}">← ${L("Quay lại", "Back")}</button> <button onclick="toggleLanguage()">${profile.lang ? "VI" : "EN"}</button> <button class="primary" onclick="showSelect()">${L("Nhiệm vụ", "Missions")} →</button> </div>`,
+    `<div class="row"><div class="eyebrow">TORNADO RESCUE / GARAGE</div><div class="wallet">${money(profile.cash)}</div></div> <h1>${L("Xưởng nâng cấp", "Rescue garage")}</h1> <p>${L("Gia cố xe cứu hộ cho cơn bão tiếp theo.", "Prepare your rescue truck for the next storm.")}</p> <div class="hintBlock"><img class="vehicleChipImg" src="${VEHICLE_IMG[currentVehicle().id]}" alt=""><b>${currentVehicle().name[profile.lang]}</b> · ${capacity()} ${L("chỗ ngồi", "seats")} · ${Math.round(currentVehicle().maxSpeed * (1 + profile.up.engine * 0.2) * 3.6)} km/h <button style="float:right;min-height:38px;padding:7px 12px" onclick="showGarage('shop')">${L("Đổi xe", "Change")}</button></div> ${packsHTML()} ${list} <div class="actions"> <button onclick="${from === "results" ? "showResults()" : "showSelect()"}">← ${L("Quay lại", "Back")}</button> <button onclick="toggleLanguage()">${profile.lang ? "VI" : "EN"}</button> <button class="primary" onclick="showSelect()">${L("Nhiệm vụ", "Missions")} →</button> </div>`,
   );
 }
 function buy(k) {
